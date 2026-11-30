@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bubear.studio｜韓系美甲 · 水晶矯正 · 角蛋白翹睫</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#FAF6F0',
+            creamCard: '#FFFDF9',
+            peachCream: '#F8EDE3',
+            caramel: '#7B5E52',
+            mocha: '#A88B7D',
+            milkTea: '#C98A75',
+            milkTeaDark: '#B5745F',
+            dashedBorder: '#E6D5C3',
+            waGreen: '#25D366',
+            waGreenDark: '#1EBE5D'
+          },
+          fontFamily: {
+            sans: ['"Quicksand"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#E8D8C8 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      color: #7B5E52;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUpSheet {
+      from { transform: translateY(16px); opacity: 0.85; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet { animation: slideUpSheet 0.2s ease-out; }
+  </style>
+</head>
+<body class="font-sans antialiased pb-28 selection:bg-peachCream selection:text-caramel">
+
+  <!-- 主畫面容器 -->
+  <div class="max-w-md mx-auto px-4 pt-3.5">
+    <!-- 頂部店主後台按鈕 -->
+    <div class="flex justify-end items-center mb-2.5">
+      <button type="button" onclick="openPasswordModal()" class="inline-flex items-center gap-1.5 bg-peachCream hover:bg-[#F2E1D2] active:scale-95 transition text-caramel border border-dashedBorder rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-2xs cursor-pointer">
+        <span>✨ 店主後台</span>
+      </button>
+    </div>
+
+    <!-- 品牌主視覺卡片 -->
+    <header class="bg-creamCard border-2 border-dashed border-dashedBorder rounded-[28px] px-4 py-6 text-center shadow-[0_6px_22px_rgba(123,94,82,0.05)] mb-4">
+      <div id="heroAvatarContainer" class="w-[92px] h-[92px] rounded-full mx-auto mb-3 bg-peachCream border-2 border-dashed border-dashedBorder overflow-hidden flex items-center justify-center shadow-[0_4px_14px_rgba(201,138,117,0.18)]"></div>
+      <h1 id="shopTitleView" class="text-[24px] font-bold tracking-tight text-caramel">Bubear.studio</h1>
+      <p id="shopSubtitleView" class="text-[13px] text-mocha mt-0.5 mb-3.5">韓系美甲 · 水晶矯正 · 角蛋白翹睫 🤍</p>
+
+      <!-- 店主的小話兒 -->
+      <div class="bg-peachCream/90 border border-dashed border-dashedBorder rounded-2xl px-4 py-3.5 mb-3.5 text-center">
+        <span class="inline-block bg-creamCard text-milkTeaDark text-[11.5px] font-bold px-3 py-0.5 rounded-full mb-1.5 shadow-2xs">
+          🌸 店主的小話兒 🌸
+        </span>
+        <div id="ownerNoteView" class="text-[13px] text-caramel whitespace-pre-line leading-relaxed"></div>
+      </div>
+
+      <!-- IG 連結 -->
+      <a id="igLinkView" href="https://www.instagram.com/bubear.nail/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-creamBg hover:bg-peachCream transition border border-dashedBorder text-caramel rounded-full px-4 py-1.5 text-[13px] font-semibold">
+        🤍 IG @bubear.nail ↗
+      </a>
+      <div class="text-xs text-mocha mt-2">🗓️ 每月時間表請移步 IG Highlight Story</div>
+    </header>
+
+    <!-- 預約時間與快速入口卡片 -->
+    <section class="bg-creamCard border border-dashed border-dashedBorder rounded-[24px] p-4 mb-4 text-center shadow-[0_4px_16px_rgba(123,94,82,0.04)]">
+      <div class="font-bold text-[15px] text-caramel mb-1">📅 準備好預約時間了嗎？</div>
+      <div id="quickSelectionHint" class="text-xs text-mocha mb-3">
+        已選 0 項服務（亦可直接打開預約表單傳送心儀款式圖報價）
+      </div>
+      <div class="flex gap-2">
+        <a id="scheduleHighlightLinkBtn" href="https://www.instagram.com/bubear.nail/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center bg-peachCream hover:bg-[#F2E1D2] active:scale-95 transition border border-dashedBorder text-caramel rounded-full py-2.5 px-3 text-[12.5px] font-semibold">
+          🗓️ 查看今月時間表 ↗
+        </a>
+        <button type="button" onclick="openBookingModal()" class="flex-[1.3] bg-milkTea hover:bg-milkTeaDark active:scale-95 transition text-white rounded-full py-2.5 px-4 text-[13.5px] font-bold shadow-[0_4px_12px_rgba(201,138,117,0.34)] cursor-pointer">
+          開始填寫預約資料 🤍
+        </button>
+      </div>
+    </section>
+
+    <!-- 每月精選款式（純圖片展示） -->
+    <section class="bg-creamCard border border-dashed border-dashedBorder rounded-[24px] p-4 mb-4 shadow-[0_4px_16px_rgba(123,94,82,0.04)]">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-[16px] font-bold text-caramel">❤️ 每月精選款式</h2>
+        <span class="text-[11.5px] text-mocha">點擊圖片看大圖🫶</span>
+      </div>
+      <div id="featuredGalleryContainer"></div>
+    </section>
+
+    <!-- 店主作品集（純圖片展示） -->
+    <section class="bg-creamCard border border-dashed border-dashedBorder rounded-[24px] p-4 mb-4 shadow-[0_4px_16px_rgba(123,94,82,0.04)]">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-[16px] font-bold text-caramel">🎨 店主作品集</h2>
+        <span class="text-[11.5px] text-mocha">點擊圖片看大圖🫶</span>
+      </div>
+      <div id="portfolioGalleryContainer"></div>
+    </section>
+
+    <!-- 服務價目與項目選擇 -->
+    <div class="flex items-center justify-between px-1 mb-1">
+      <h2 class="text-[16px] font-bold text-caramel">💅 服務價目與項目選擇</h2>
+      <span class="text-[11px] text-mocha">點擊項目即可加入預約</span>
+    </div>
+
+    <!-- 服務分類標籤 -->
+    <nav id="categoryTabs" class="sticky top-0 z-10 flex gap-1.5 overflow-x-auto no-scrollbar py-2 bg-creamBg/95 backdrop-blur-xs mb-1.5"></nav>
+
+    <!-- 服務價目列表 -->
+    <main id="serviceMenuContainer" class="space-y-3.5 mb-4"></main>
+
+    <!-- 預約須知 Policy 摺疊卡片 -->
+    <section class="bg-creamCard border border-dashed border-dashedBorder rounded-[24px] p-4 mb-4 shadow-[0_4px_16px_rgba(123,94,82,0.04)]">
+      <button type="button" onclick="togglePolicyAccordion()" class="w-full flex items-center justify-between text-left cursor-pointer">
+        <span class="text-[16px] font-bold text-caramel">🎀 預約須知 Policy</span>
+        <span id="policyChevron" class="text-xs font-semibold text-mocha bg-peachCream px-2.5 py-1 rounded-full transition">展開 ▾</span>
+      </button>
+      <div id="policyBody" class="hidden mt-3 pt-3 border-t border-dashed border-dashedBorder text-xs text-caramel whitespace-pre-line leading-relaxed"></div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-3 text-xs text-mocha">
+      <div id="footerBrandView" class="font-bold text-caramel text-[13px] mb-0.5">Bubear.studio</div>
+      <div id="footerSloganView">一人預約制工作室 · 只限 WhatsApp 聯絡🫶</div>
+    </footer>
+  </div>
+
+  <!-- 底部懸浮統計列 -->
+  <div class="fixed inset-x-0 bottom-0 z-20 bg-creamBg/95 backdrop-blur-md border-t border-dashedBorder px-4 py-2.5">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div id="bottomCountView" class="text-[13px] font-bold text-caramel">已選 0 項</div>
+        <div id="bottomPriceView" class="text-[11.5px] text-mocha truncate">$0 （最終價格以店主報價為準）</div>
+      </div>
+      <button type="button" onclick="openBookingModal()" class="shrink-0 bg-milkTea hover:bg-milkTeaDark active:scale-95 transition text-white rounded-full px-5 py-2.5 text-[13.5px] font-bold shadow-[0_4px_12px_rgba(201,138,117,0.36)] cursor-pointer">
+        去預約 🤍
+      </button>
+    </div>
+  </div>
+
+  <!-- 純圖片大圖 Lightbox 彈窗 -->
+  <div id="lightboxModal" onclick="if(event.target===this) closeLightbox()" class="fixed inset-0 z-50 hidden bg-caramel/75 backdrop-blur-xs items-center justify-center p-4">
+    <div class="w-full max-w-sm">
+      <div class="flex justify-end mb-2.5">
+        <button type="button" onclick="closeLightbox()" class="bg-creamCard text-caramel border border-dashedBorder rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-md cursor-pointer">
+          ✕ 關閉
+        </button>
+      </div>
+      <div class="bg-creamCard rounded-[24px] overflow-hidden border border-dashedBorder shadow-2xl">
+        <img id="lightboxImg" src="" alt="" class="w-full h-auto max-h-[78vh] object-contain block mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 預約資料填寫彈窗 -->
+  <div id="bookingModal" onclick="if(event.target===this) closeBookingModal()" class="fixed inset-0 z-50 hidden bg-caramel/55 items-end justify-center">
+    <div class="animate-sheet bg-creamBg border-t-2 border-dashedBorder rounded-t-[28px] w-full max-w-md max-h-[92vh] overflow-y-auto px-4 pt-4 pb-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-[17px] font-bold text-caramel">📅 填寫預約資料</h3>
+          <p class="text-[11.5px] text-mocha"><span class="text-red-500 font-bold">*</span> 為必填欄位</p>
+        </div>
+        <button type="button" onclick="closeBookingModal()" class="bg-creamCard border border-dashedBorder text-caramel rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer">✕ 返回</button>
+      </div>
+
+      <!-- 已選項目與預算摘要 -->
+      <div id="bookingSummaryBox" class="bg-creamCard border border-dashed border-dashedBorder rounded-2xl p-3 text-xs text-caramel mb-3.5"></div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-caramel mb-1">客人稱呼 <span class="text-red-500">*</span></label>
+          <input type="text" id="custName" placeholder="例如：Chloe" class="w-full bg-creamCard border border-dashedBorder rounded-xl px-3 py-2.5 text-sm text-caramel placeholder:text-mocha/50 focus:outline-none focus:border-milkTea" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-caramel mb-1">聯絡電話 <span class="text-red-500">*</span></label>
+          <input type="tel" id="custPhone" placeholder="例如：91234567" class="w-full bg-creamCard border border-dashedBorder rounded-xl px-3 py-2.5 text-sm text-caramel placeholder:text-mocha/50 focus:outline-none focus:border-milkTea" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-caramel mb-1">客人身份 <span class="text-red-500">*</span></label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="roleNewBtn" onclick="setCustomerRole('new')" class="border border-milkTea bg-peachCream text-milkTeaDark rounded-xl py-2.5 px-2 text-xs font-bold text-center cursor-pointer transition">
+              🌷 新客
+            </button>
+            <button type="button" id="roleVipBtn" onclick="setCustomerRole('vip')" class="border border-dashedBorder bg-creamCard text-caramel rounded-xl py-2.5 px-2 text-xs font-bold text-center cursor-pointer transition">
+              🌟 熟客（本店續做免卸甲費）
+            </button>
+          </div>
+        </div>
+
+        <!-- 預約日期與時段 -->
+        <div class="bg-creamCard border border-dashed border-dashedBorder rounded-2xl p-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+            <label class="text-xs font-bold text-caramel">
+              預約日期及時段 <span class="text-red-500">*</span>
+              <span id="weekdayBadge" class="hidden ml-1.5 bg-peachCream text-milkTeaDark text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-peachCream/85 border border-dashedBorder rounded-xl px-3 py-2 mb-2.5">
+            <a id="bookingScheduleHighlightLink" href="https://www.instagram.com/bubear.nail/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between text-xs font-bold text-milkTeaDark hover:text-caramel transition">
+              <span>記得先查看今月時間表🤍 ↗</span>
+              <span class="bg-creamCard border border-dashedBorder rounded-full px-2.5 py-0.5 text-[11px] shadow-2xs">IG Highlight</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <input type="date" id="custDate" onchange="updateWeekdayDisplay()" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2.5 text-sm text-caramel focus:outline-none focus:border-milkTea" />
+            <select id="custTimeSlot" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2.5 text-sm text-caramel focus:outline-none focus:border-milkTea">
+              <option value="11:00">11:00</option>
+              <option value="13:30">13:30</option>
+              <option value="16:00">16:00</option>
+              <option value="18:30">18:30</option>
+              <option value="20:30">20:30</option>
+              <option value="其他時間（於備注說明）">其他時間（於備注說明）</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-caramel mb-1">客人備注（留空將預設傳送報價提示）</label>
+          <textarea id="custNote" rows="2" placeholder="稍後於此對話傳送心儀款式圖報價❤️" class="w-full bg-creamCard border border-dashedBorder rounded-xl px-3 py-2 text-sm text-caramel placeholder:text-mocha/55 focus:outline-none focus:border-milkTea"></textarea>
+        </div>
+
+        <!-- 強制勾選已閱讀 Policy -->
+        <div class="bg-peachCream/75 border border-dashed border-dashedBorder rounded-2xl p-3">
+          <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="policyAgreeCheckbox" onchange="updatePolicyAgreeState()" class="mt-0.5 w-4 h-4 rounded accent-milkTea cursor-pointer shrink-0" />
+            <span class="text-xs text-caramel leading-relaxed">
+              我已閱讀並同意 <button type="button" onclick="toggleInlinePolicyInBooking()" class="font-bold text-milkTeaDark underline cursor-pointer">預約須知 Policy</button> <span class="text-red-500 font-bold">*</span>
+            </span>
+          </label>
+          <div id="inlineBookingPolicyBox" class="hidden mt-2.5 pt-2.5 border-t border-dashed border-dashedBorder bg-creamCard rounded-xl p-2.5 text-[11.5px] text-caramel whitespace-pre-line leading-relaxed max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <div class="pt-1 space-y-2">
+          <button type="button" id="submitWaBtn" onclick="submitWhatsAppBooking()" disabled class="w-full bg-waGreen/45 text-white rounded-full py-3.5 px-4 text-sm font-bold cursor-not-allowed transition">
+            📲 傳送預約查詢至 WhatsApp
+          </button>
+          <div id="policyRequiredHint" class="text-center text-[11px] text-mocha">
+            請先勾選「我已閱讀並同意預約須知 Policy」以繼續下一步 🤍
+          </div>
+          <button type="button" onclick="copyBookingOnly()" class="w-full bg-creamCard hover:bg-peachCream/60 transition border border-dashedBorder text-caramel rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
+            📋 只複製預約查詢文字
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp 轉跳確認彈窗 -->
+  <div id="waResultModal" onclick="if(event.target===this) closeWaResultModal()" class="fixed inset-0 z-[60] hidden bg-caramel/60 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-creamBg border border-dashedBorder rounded-[24px] w-full max-w-md p-4 shadow-2xl my-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-base font-bold text-caramel">📲 預約查詢已生成</h3>
+        <button type="button" onclick="closeWaResultModal()" class="bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1 text-xs font-semibold cursor-pointer">✕ 關閉</button>
+      </div>
+      <div class="bg-peachCream border border-dashed border-dashedBorder rounded-2xl p-3 text-xs text-caramel mb-2.5 leading-relaxed">
+        ✅ 系統已複製預約查詢單內容，點擊下方按鈕即可打開 WhatsApp 發送！
+      </div>
+      <div id="waMessagePreview" class="bg-creamCard border border-dashedBorder rounded-2xl p-3 text-xs text-caramel whitespace-pre-line break-words leading-relaxed max-h-60 overflow-y-auto"></div>
+      <div class="mt-3.5 space-y-2">
+        <a id="waJumpBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full bg-waGreen hover:bg-waGreenDark text-white rounded-full py-3 px-4 text-sm font-bold shadow-md">
+          📲 前往 WhatsApp 傳送查詢
+        </a>
+        <button type="button" onclick="reCopyPreparedWa()" class="w-full bg-creamCard border border-dashedBorder text-caramel rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
+          📋 再次複製文字
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 店主後台密碼驗證彈窗（無任何密碼提示） -->
+  <div id="passwordModal" onclick="if(event.target===this) closePasswordModal()" class="fixed inset-0 z-[60] hidden bg-caramel/60 items-center justify-center p-4">
+    <div class="bg-creamBg border border-dashedBorder rounded-[24px] w-full max-w-[360px] p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-caramel">🔒 店主驗證</h3>
+        <button type="button" onclick="closePasswordModal()" class="bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1 text-xs font-semibold cursor-pointer">✕</button>
+      </div>
+      <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="請輸入密碼" class="w-full bg-creamCard border border-dashedBorder rounded-xl px-3.5 py-2.5 text-sm text-caramel focus:outline-none focus:border-milkTea mb-2" />
+      <div id="passwordErrorMsg" class="hidden text-xs text-red-500 font-semibold mb-2">密碼不正確，請重試。</div>
+      <button type="button" onclick="verifyAdminPassword()" class="w-full bg-milkTea hover:bg-milkTeaDark text-white rounded-full py-2.5 text-sm font-bold cursor-pointer">
+        確認進入
+      </button>
+    </div>
+  </div>
+
+  <!-- 店主後台管理彈窗 -->
+  <div id="adminModal" onclick="if(event.target===this) closeAdminModal()" class="fixed inset-0 z-[65] hidden bg-caramel/60 items-start justify-center p-3 overflow-y-auto">
+    <div class="bg-creamBg border border-dashedBorder rounded-[24px] w-full max-w-md p-4 shadow-2xl my-4">
+      <!-- 頂部黏性儲存列 -->
+      <div class="sticky top-0 z-10 bg-creamBg/95 backdrop-blur-xs pb-2.5 mb-2.5 border-b border-dashed border-dashedBorder flex items-center justify-between gap-2">
+        <button type="button" onclick="saveAdminChanges()" class="flex-1 bg-milkTea hover:bg-milkTeaDark active:scale-[0.99] transition text-white rounded-full py-2 px-4 text-xs font-bold shadow-sm cursor-pointer">
+          💾 Save 儲存並更新網站
+        </button>
+        <button type="button" onclick="closeAdminModal()" class="bg-creamCard border border-dashedBorder text-caramel rounded-full px-3.5 py-2 text-xs font-semibold cursor-pointer">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <!-- 5 大後台分頁切換 -->
+      <div id="adminTabBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2.5">
+        <button type="button" data-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab shrink-0 bg-caramel text-white rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">📋 訂單管理</button>
+        <button type="button" data-tab="services" onclick="switchAdminTab('services')" class="admin-tab shrink-0 bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">💅 價目表管理</button>
+        <button type="button" data-tab="featured" onclick="switchAdminTab('featured')" class="admin-tab shrink-0 bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">❤️ 每月精選</button>
+        <button type="button" data-tab="portfolio" onclick="switchAdminTab('portfolio')" class="admin-tab shrink-0 bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">🎨 店主作品集</button>
+        <button type="button" data-tab="basic" onclick="switchAdminTab('basic')" class="admin-tab shrink-0 bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">⚙️ 品牌與設定</button>
+      </div>
+
+      <!-- 後台動態內容容器 -->
+      <div id="adminTabContent" class="space-y-3"></div>
+
+      <!-- 底部儲存按鈕 -->
+      <div class="mt-4 pt-3 border-t border-dashed border-dashedBorder">
+        <button type="button" onclick="saveAdminChanges()" class="w-full bg-milkTea hover:bg-milkTeaDark active:scale-[0.99] transition text-white rounded-full py-2.5 px-4 text-xs font-bold shadow-sm cursor-pointer">
+          💾 Save 儲存並更新網站
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息框 -->
+  <div id="toastMessage" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden bg-caramel text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg max-w-[90vw] text-center"></div>
+
+  <script>
+    const STORAGE_KEY = 'bubear_studio_creamy_v13';
+    const CURRENT_SCHEMA_VERSION = 13;
+    const ADMIN_SECRET = 'Nicole0907';
+
+    const SERVICE_CATEGORIES = [
+      { key: 'ALL', label: '全部' },
+      { key: '手部美甲', label: '💅 手部美甲' },
+      { key: '足部美甲', label: '🦶 足部美甲' },
+      { key: '卸甲及加購', label: '✨ 卸甲及加購' },
+      { key: '角蛋白美睫', label: '👁️ 角蛋白美睫' }
+    ];
+
+    const ORDER_STATUS_META = {
+      pending: { label: '⏳ 待確認', badgeCls: 'bg-amber-100 text-amber-800 border-amber-200' },
+      confirmed: { label: '✅ 已確認', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      completed: { label: '💅 已完成', badgeCls: 'bg-peachCream text-caramel border-dashedBorder' },
+      cancelled: { label: '❌ 已取消', badgeCls: 'bg-rose-100 text-rose-700 border-rose-200' }
+    };
+
+    const DEFAULT_BEAR_AVATAR_SVG = `
+      <svg viewBox="0 0 240 240" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="240" fill="#F8EDE3"/>
+        <path d="M 118 32 A 84 84 0 1 1 48 164" fill="none" stroke="#7B5E52" stroke-width="2.4" stroke-linecap="round"/>
+        <defs><path id="bubearArcText" d="M 46 160 A 84 84 0 0 1 114 34"/></defs>
+        <text fill="#7B5E52" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="18" letter-spacing="1">
+          <textPath href="#bubearArcText" startOffset="4%">Bubear.Beauty</textPath>
+        </text>
+        <g fill="none" stroke="#7B5E52" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M 134 40 Q 134 48 142 48 Q 134 48 134 56 Q 134 48 126 48 Q 134 48 134 40 Z"/>
+          <path d="M 58 112 Q 58 118 64 118 Q 58 118 58 124 Q 58 118 52 118 Q 58 118 58 112 Z"/>
+        </g>
+        <g stroke="#7B5E52" stroke-width="2.4" fill="#FFFDF9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="84" cy="92" r="15"/>
+          <circle cx="156" cy="92" r="15"/>
+          <path d="M 79 92 A 6 6 0 1 1 88 87" fill="#7B5E52"/>
+          <path d="M 152 87 A 6 6 0 1 1 161 92" fill="#7B5E52"/>
+          <path d="M 72 126 C 68 96, 92 84, 120 84 C 148 84, 172 96, 168 126 C 166 148, 148 160, 120 160 C 92 160, 74 148, 72 126 Z"/>
+        </g>
+        <ellipse cx="120" cy="128" rx="34" ry="27" fill="#FFFDF9" stroke="#7B5E52" stroke-width="2"/>
+        <circle cx="105" cy="126" r="5" fill="#7B5E52"/>
+        <circle cx="103.5" cy="124.5" r="1.5" fill="#FFFFFF"/>
+        <circle cx="135" cy="126" r="5" fill="#7B5E52"/>
+        <circle cx="133.5" cy="124.5" r="1.5" fill="#FFFFFF"/>
+        <ellipse cx="97" cy="134" rx="5.5" ry="3.2" fill="#E8A598" fill-opacity="0.65"/>
+        <ellipse cx="143" cy="134" rx="5.5" ry="3.2" fill="#E8A598" fill-opacity="0.65"/>
+        <path d="M 117.5 133 L 122.5 133 L 120 136 Z" fill="#7B5E52"/>
+        <path d="M 120 136 L 120 139 M 114 140 Q 117 143 120 139 Q 123 143 126 140" fill="none" stroke="#7B5E52" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    function getDefaultState() {
+      return {
+        schemaVersion: CURRENT_SCHEMA_VERSION,
+        brandName: 'Bubear.studio',
+        subtitle: '韓系美甲 · 水晶矯正 · 角蛋白翹睫 🤍',
+        footerSlogan: '一人預約制工作室 · 只限 WhatsApp 聯絡🫶',
+        ownerNote: '本店精於俄式處理+日韓款式🌟\n有別於日式處理+款式\n所以普遍款式價格較貴\n但絕對可以給你精緻感!!🥹🤍\n這是店主給你的小承諾!!',
+        igHandle: '@bubear.nail',
+        igHighlightUrl: 'https://www.instagram.com/bubear.nail/',
+        whatsappNumber: '56069229',
+        avatarData: '',
+        featuredGallery: [],
+        portfolioGallery: [],
+        orders: [],
+        policyText: '01 · 預約與訂金規則\n確認時段後需於 5 分鐘內完成 $100 訂金過數並傳送截圖，方為成功留位。尾數於當日服務完成後以 PayMe / 轉數快 / 現金支付。\n\n02 · 改期與取消安排\n如需更改時間，請提前至少 24 小時通知，每單可免費改期最多 2 次；第 3 次改期起需加收 $60 行政費。逾時未到或當日臨時取消，訂金將不予退還。\n\n03 · 遲到安排\n遲到 15 分鐘以內將盡量於原有時間內完成；遲到超過 15 分鐘可能需簡化款式或另約時間，敬請準時到達。\n\n04 · 衛生承諾與健康事項\n工作室嚴格一客一用，工具均經高溫及紫外線消毒程序處理。為保障雙方健康，不接待灰甲、香港腳或任何指甲／皮膚感染類別；如到店或卸除後發現感染情況，需立即停止服務並額外收取 $1,000 工具損毀費。\n\n05 · 款式報價說明\n如預約款式設計，歡迎於 WhatsApp 對話傳送心儀款式參考圖，店主將為你提供準確報價。',
+        services: [
+          { id: 's_h1', category: '手部美甲', name: '基礎俄式護理', desc: '精緻指緣死皮修剪、甲型修整及滋養護理', price: 160, priceLabel: '$160', returnCustomerFree: false },
+          { id: 's_h2', category: '手部美甲', name: '單色／閃粉／貓眼（包跳1色）', desc: '含基礎俄式前置護理及加厚建構', price: 260, priceLabel: '$260', returnCustomerFree: false },
+          { id: 's_h3', category: '手部美甲', name: '韓系漸變／法式／鏡面', desc: '含基礎俄式前置護理、腮紅漸變或法式設計', price: 320, priceLabel: '$320', returnCustomerFree: false },
+          { id: 's_h4', category: '手部美甲', name: '款式設計（輕奢／複雜造型）', desc: '立體造型、手繪、飾品及暈染（可傳圖報價）', price: 380, priceLabel: '$380', returnCustomerFree: false },
+          { id: 's_h5', category: '手部美甲', name: '全手延長（半貼／紙托）', desc: '含基礎俄式護理及單色凝膠', price: 250, priceLabel: '$250', returnCustomerFree: false },
+          { id: 's_h6', category: '手部美甲', name: '單隻補甲', desc: '斷甲延長修補（按隻計算）', price: 40, priceLabel: '$40', returnCustomerFree: false },
+          { id: 's_f1', category: '足部美甲', name: '足部基礎護理', desc: '足部指緣死皮修剪、甲型修整及護甲油', price: 200, priceLabel: '$200', returnCustomerFree: false },
+          { id: 's_f2', category: '足部美甲', name: '足部單色／貓眼（包跳1色）', desc: '含足部前置護理及凝膠上色', price: 300, priceLabel: '$300', returnCustomerFree: false },
+          { id: 's_f3', category: '足部美甲', name: '足部款式設計', desc: '含足部前置護理及日韓款式設計', price: 380, priceLabel: '$380', returnCustomerFree: false },
+          { id: 's_r1', category: '卸甲及加購', name: '本店卸甲（續做）', desc: '熟客續做任何美甲／延長項目自動免費 ✨', price: 80, priceLabel: '$80', returnCustomerFree: true },
+          { id: 's_r2', category: '卸甲及加購', name: '他店卸甲（續做）', desc: '溫和卸除他店凝膠並續做本店項目', price: 120, priceLabel: '$120', returnCustomerFree: false },
+          { id: 's_r3', category: '卸甲及加購', name: '單純卸甲（本店／他店）', desc: '包修型、指緣護理及透明護甲油', price: 150, priceLabel: '$150', returnCustomerFree: false },
+          { id: 's_r4', category: '卸甲及加購', name: '升級磨砂封層／加厚加固', desc: '霧面絲絨質感或加強甲面支撐度', price: 40, priceLabel: '$40', returnCustomerFree: false },
+          { id: 's_l1', category: '角蛋白美睫', name: '韓式角蛋白美睫翹睫', desc: '自然捲翹定型，包深層角蛋白滋養修復', price: 280, priceLabel: '$280', returnCustomerFree: false },
+          { id: 's_l2', category: '角蛋白美睫', name: '角蛋白美睫＋黑亮染色護理', desc: '捲翹定型兼增強睫毛濃黑光澤感', price: 320, priceLabel: '$320', returnCustomerFree: false }
+        ]
+      };
+    }
+
+    function loadAndMigrateState() {
+      const fallback = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bubear_studio_creamy_v12') || localStorage.getItem('bubear_studio_creamy_v11');
+        if (!raw) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback)); } catch (e) {}
+          return fallback;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fallback;
+
+        const migrated = { ...fallback, ...parsed, schemaVersion: CURRENT_SCHEMA_VERSION };
+        if (!migrated.igHighlightUrl || typeof migrated.igHighlightUrl !== 'string') migrated.igHighlightUrl = fallback.igHighlightUrl;
+        if (!migrated.whatsappNumber || typeof migrated.whatsappNumber !== 'string') migrated.whatsappNumber = fallback.whatsappNumber;
+        if (!migrated.footerSlogan || typeof migrated.footerSlogan !== 'string') migrated.footerSlogan = fallback.footerSlogan;
+        if (!Array.isArray(migrated.featuredGallery)) migrated.featuredGallery = [];
+        if (!Array.isArray(migrated.portfolioGallery)) migrated.portfolioGallery = [];
+        if (!Array.isArray(migrated.orders)) migrated.orders = [];
+        if (!Array.isArray(migrated.services) || migrated.services.length === 0) {
+          migrated.services = fallback.services;
+        } else {
+          migrated.services = migrated.services.map((srv, idx) => ({
+            id: srv.id || ('srv_' + idx),
+            category: srv.category || '手部美甲',
+            name: String(srv.name || '美甲服務'),
+            desc: String(srv.desc || ''),
+            price: Number(srv.price) || 0,
+            priceLabel: String(srv.priceLabel || `$${Number(srv.price) || 0}`),
+            returnCustomerFree: Boolean(srv.returnCustomerFree) || String(srv.name || '').includes('本店卸甲（續做）')
+          }));
+        }
+        return migrated;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    let appState = loadAndMigrateState();
+    let draftAdminState = null;
+    let activeCategory = 'ALL';
+    let selectedServiceIds = [];
+    let customerRole = 'new';
+    let isPolicyOpen = false;
+    let currentAdminTab = 'orders';
+    let orderFilterStatus = 'ALL';
+    let orderSearchQuery = '';
+    let editingOrderId = null;
+    let isPasteImportOpen = false;
+    let isManualAddOrderOpen = false;
+    let lastSavedOrderSignature = '';
+    let preparedWhatsAppText = '';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2700);
+    }
+
+    function compressImageFile(file, maxWidth = 700, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        try {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('讀取圖片失敗'));
+          reader.onload = ev => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('解析圖片失敗'));
+            img.onload = () => {
+              let width = img.width;
+              let height = img.height;
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+
+    function hasNonRemovalServiceSelected() {
+      return selectedServiceIds.some(id => {
+        const srv = appState.services.find(s => s.id === id);
+        return srv && !srv.returnCustomerFree;
+      });
+    }
+
+    function isFreeForReturnCustomer(service) {
+      if (customerRole !== 'vip') return false;
+      const eligibleRemoval = Boolean(service.returnCustomerFree) || service.name.includes('本店卸甲（續做）');
+      return eligibleRemoval && hasNonRemovalServiceSelected();
+    }
+
+    function computeSelectionStats() {
+      const chosen = [];
+      let total = 0;
+      let hasOwnRemovalDiscount = false;
+
+      selectedServiceIds.forEach(id => {
+        const srv = appState.services.find(s => s.id === id);
+        if (!srv) return;
+        const free = isFreeForReturnCustomer(srv);
+        if (free) hasOwnRemovalDiscount = true;
+        const effectivePrice = free ? 0 : (Number(srv.price) || 0);
+        total += effectivePrice;
+        chosen.push({
+          ...srv,
+          free,
+          effectivePrice,
+          displayTag: free ? '免費 ✨' : (srv.priceLabel || `$${srv.price}`)
+        });
+      });
+
+      return { chosen, total, hasOwnRemovalDiscount };
+    }
+
+    function normalizeIgHighlightUrl() {
+      const raw = String(appState.igHighlightUrl || '').trim();
+      if (raw && /^https?:\/\//i.test(raw)) return raw;
+      return 'https://www.instagram.com/bubear.nail/';
+    }
+
+    /* ==================== Google Calendar 連結生成器（店主後台專用） ==================== */
+    function buildGoogleCalendarUrl(booking) {
+      const compactServices = String(booking.servicesSummary || '')
+        .split('\n')
+        .map(line => line.replace(/^・\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim())
+        .filter(Boolean)
+        .join('、') || '美甲／美睫預約';
+      const title = `[Bubear.studio] ${booking.customerName} - ${compactServices}`;
+      const dateDigits = String(booking.date || '').replace(/-/g, '');
+      let datesParam = '';
+
+      if (/^\d{8}$/.test(dateDigits) && /^\d{2}:\d{2}$/.test(booking.time || '')) {
+        const [hhStr, mmStr] = booking.time.split(':');
+        const startH = Number(hhStr);
+        const startM = Number(mmStr);
+        const endTotalMins = startH * 60 + startM + 120;
+        const endH = Math.floor(endTotalMins / 60) % 24;
+        const endM = endTotalMins % 60;
+        const startStamp = `${dateDigits}T${String(startH).padStart(2, '0')}${String(startM).padStart(2, '0')}00`;
+
+        let endDateDigits = dateDigits;
+        if (endTotalMins >= 24 * 60) {
+          const y = Number(dateDigits.slice(0, 4));
+          const m = Number(dateDigits.slice(4, 6)) - 1;
+          const d = Number(dateDigits.slice(6, 8));
+          const nextDay = new Date(y, m, d + 1);
+          endDateDigits = `${nextDay.getFullYear()}${String(nextDay.getMonth() + 1).padStart(2, '0')}${String(nextDay.getDate()).padStart(2, '0')}`;
+        }
+        const endStamp = `${endDateDigits}T${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`;
+        datesParam = `${startStamp}/${endStamp}`;
+      } else if (/^\d{8}$/.test(dateDigits)) {
+        const y = Number(dateDigits.slice(0, 4));
+        const m = Number(dateDigits.slice(4, 6)) - 1;
+        const d = Number(dateDigits.slice(6, 8));
+        const nextDay = new Date(y, m, d + 1);
+        const nextDigits = `${nextDay.getFullYear()}${String(nextDay.getMonth() + 1).padStart(2, '0')}${String(nextDay.getDate()).padStart(2, '0')}`;
+        datesParam = `${dateDigits}/${nextDigits}`;
+      }
+
+      const detailsLines = [
+        `客人稱呼：${booking.customerName}`,
+        `聯絡電話：${booking.phone}`,
+        `客人身份：${booking.identity}`,
+        `預約日期：${booking.formattedDate || booking.date}`,
+        `預約時段：${booking.time}`,
+        '預約項目：',
+        booking.servicesSummary || '・待傳送款式圖報價',
+        `預算參考：$${booking.total} （最終以店主報價為準）`,
+        `客人備注：${booking.notes || '無'}`
+      ].join('\n');
+
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: title,
+        details: detailsLines,
+        location: appState.brandName || 'Bubear.studio',
+        ctz: 'Asia/Hong_Kong'
+      });
+      if (datesParam) params.set('dates', datesParam);
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    /* ==================== 前台渲染函式 ==================== */
+    function renderHeader() {
+      const avatarBox = document.getElementById('heroAvatarContainer');
+      if (appState.avatarData) {
+        avatarBox.innerHTML = `<img src="${appState.avatarData}" alt="Bubear.studio" class="w-full h-full object-cover block" />`;
+      } else {
+        avatarBox.innerHTML = DEFAULT_BEAR_AVATAR_SVG;
+      }
+
+      document.getElementById('shopTitleView').textContent = appState.brandName;
+      document.getElementById('shopSubtitleView').textContent = appState.subtitle;
+      document.getElementById('ownerNoteView').textContent = appState.ownerNote;
+      document.getElementById('footerBrandView').textContent = appState.brandName;
+      document.getElementById('footerSloganView').textContent = appState.footerSlogan;
+
+      const handleClean = appState.igHandle.startsWith('@') ? appState.igHandle : `@${appState.igHandle}`;
+      const igUsername = handleClean.replace(/^@/, '');
+      const igProfileUrl = `https://www.instagram.com/${igUsername}/`;
+      const highlightUrl = normalizeIgHighlightUrl();
+
+      const igLink = document.getElementById('igLinkView');
+      igLink.textContent = `🤍 IG ${handleClean} ↗`;
+      igLink.href = igProfileUrl;
+
+      const scheduleBtn = document.getElementById('scheduleHighlightLinkBtn');
+      if (scheduleBtn) scheduleBtn.href = highlightUrl;
+
+      const bookingScheduleLink = document.getElementById('bookingScheduleHighlightLink');
+      if (bookingScheduleLink) bookingScheduleLink.href = highlightUrl;
+    }
+
+    function renderPureGallery(containerId, photos, galleryType, emptyText) {
+      const container = document.getElementById(containerId);
+      const list = Array.isArray(photos) ? photos : [];
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="border border-dashed border-dashedBorder bg-creamBg/75 rounded-2xl py-7 px-4 text-center text-xs text-mocha">
+            ${emptyText}
+          </div>
+        `;
+        return;
+      }
+      const gridCols = list.length <= 2 ? 'grid-cols-2' : 'grid-cols-3';
+      container.innerHTML = `
+        <div class="grid ${gridCols} gap-2">
+          ${list.map((item, idx) => `
+            <div onclick="openLightbox('${galleryType}', ${idx})" class="aspect-square w-full rounded-2xl overflow-hidden border border-dashedBorder bg-peachCream cursor-pointer hover:opacity-95 active:scale-[0.98] transition">
+              <img src="${item.imageData}" alt="" class="w-full h-full object-cover block" />
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCategoryTabs() {
+      const nav = document.getElementById('categoryTabs');
+      nav.innerHTML = SERVICE_CATEGORIES.map(cat => {
+        const active = activeCategory === cat.key;
+        const cls = active
+          ? 'bg-milkTea text-white border-milkTea shadow-2xs'
+          : 'bg-creamCard text-caramel border-dashedBorder hover:bg-peachCream/65';
+        return `
+          <button type="button" onclick="setActiveCategory('${cat.key}')" class="shrink-0 border rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${cls}">
+            ${escapeHtml(cat.label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setActiveCategory(catKey) {
+      activeCategory = catKey;
+      renderCategoryTabs();
+      renderServiceMenu();
+    }
+
+    function renderServiceMenu() {
+      const container = document.getElementById('serviceMenuContainer');
+      const catsToShow = activeCategory === 'ALL'
+        ? SERVICE_CATEGORIES.filter(c => c.key !== 'ALL')
+        : SERVICE_CATEGORIES.filter(c => c.key === activeCategory);
+
+      container.innerHTML = catsToShow.map(cat => {
+        const items = appState.services.filter(s => s.category === cat.key);
+        if (items.length === 0) return '';
+
+        const rowsHtml = items.map(srv => {
+          const isChecked = selectedServiceIds.includes(srv.id);
+          const free = isFreeForReturnCustomer(srv);
+          const priceDisplay = free
+            ? `<span class="text-mocha line-through mr-1">${escapeHtml(srv.priceLabel)}</span><span class="text-milkTeaDark font-bold">免費 ✨</span>`
+            : `<span class="font-bold text-milkTeaDark">${escapeHtml(srv.priceLabel)}</span>`;
+
+          return `
+            <div onclick="toggleServiceSelection('${srv.id}')" class="flex items-center justify-between gap-3 p-3 rounded-2xl border transition cursor-pointer ${isChecked ? 'bg-peachCream/90 border-milkTea shadow-2xs' : 'bg-creamBg/70 border-dashed border-dashedBorder hover:bg-peachCream/45'}">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 border text-[11px] font-bold transition ${isChecked ? 'bg-milkTea border-milkTea text-white' : 'bg-creamCard border-dashedBorder text-transparent'}">
+                  ✓
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[13.5px] font-semibold text-caramel leading-snug">${escapeHtml(srv.name)}</div>
+                  ${srv.desc ? `<div class="text-[11px] text-mocha mt-0.5 leading-snug">${escapeHtml(srv.desc)}</div>` : ''}
+                  ${srv.returnCustomerFree ? `<div class="text-[11px] text-milkTeaDark font-medium mt-0.5">熟客續做服務自動免費 ✨</div>` : ''}
+                </div>
+              </div>
+              <div class="shrink-0 text-[13px] text-right">${priceDisplay}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="bg-creamCard border border-dashed border-dashedBorder rounded-[24px] p-4 shadow-[0_4px_16px_rgba(123,94,82,0.04)]">
+            <h3 class="text-[15px] font-bold text-caramel mb-2.5">${escapeHtml(cat.label)}</h3>
+            <div class="space-y-2">${rowsHtml}</div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function toggleServiceSelection(id) {
+      const idx = selectedServiceIds.indexOf(id);
+      if (idx >= 0) selectedServiceIds.splice(idx, 1);
+      else selectedServiceIds.push(id);
+      renderServiceMenu();
+      renderSelectionSummary();
+    }
+
+    function renderSelectionSummary() {
+      const { chosen, total, hasOwnRemovalDiscount } = computeSelectionStats();
+      const count = chosen.length;
+
+      document.getElementById('bottomCountView').textContent = `已選 ${count} 項`;
+      document.getElementById('bottomPriceView').textContent = hasOwnRemovalDiscount
+        ? `$${total} （熟客續做已免本店卸甲費 ✨）`
+        : `$${total} （最終價格以店主報價為準）`;
+
+      document.getElementById('quickSelectionHint').textContent = count === 0
+        ? '已選 0 項服務（亦可直接打開預約表單傳送心儀款式圖報價）'
+        : `已選 ${count} 項服務 · 預算參考 $${total}`;
+
+      const bookingBox = document.getElementById('bookingSummaryBox');
+      if (bookingBox) {
+        if (count === 0) {
+          bookingBox.innerHTML = `<div class="text-mocha leading-relaxed">尚未勾選固定項目（可直接填寫資料，並於 WhatsApp 傳送心儀款式圖報價 ✨）</div>`;
+        } else {
+          bookingBox.innerHTML = `
+            <div class="font-bold text-caramel mb-1.5">已選服務項目（${count} 項）：</div>
+            <div class="space-y-1">
+              ${chosen.map(item => `
+                <div class="flex items-center justify-between gap-2 py-1 border-b border-dashed border-dashedBorder last:border-b-0">
+                  <span class="truncate">・${escapeHtml(item.name)} <strong class="text-milkTeaDark">(${escapeHtml(item.displayTag)})</strong></span>
+                  <button type="button" onclick="toggleServiceSelection('${item.id}')" class="text-[11px] text-mocha hover:text-red-500 shrink-0 cursor-pointer">移除</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mt-2 pt-2 border-t border-dashedBorder flex items-center justify-between font-bold text-milkTeaDark">
+              <span>預算參考：$${total}</span>
+              ${hasOwnRemovalDiscount ? '<span class="text-[11px] bg-peachCream px-2 py-0.5 rounded-full">本店卸甲免費 ✨</span>' : ''}
+            </div>
+          `;
+        }
+      }
+    }
+
+    function renderPolicy() {
+      document.getElementById('policyBody').textContent = appState.policyText;
+      const inlineBox = document.getElementById('inlineBookingPolicyBox');
+      if (inlineBox) inlineBox.textContent = appState.policyText;
+    }
+
+    function togglePolicyAccordion() {
+      isPolicyOpen = !isPolicyOpen;
+      const body = document.getElementById('policyBody');
+      const chevron = document.getElementById('policyChevron');
+      body.classList.toggle('hidden', !isPolicyOpen);
+      chevron.textContent = isPolicyOpen ? '收起 ▴' : '展開 ▾';
+    }
+
+    function renderStorefront() {
+      renderHeader();
+      renderPureGallery('featuredGalleryContainer', appState.featuredGallery, 'featured', '暫未上傳精選款式相片 🤍');
+      renderPureGallery('portfolioGalleryContainer', appState.portfolioGallery, 'portfolio', '暫未上傳作品圖片 🤍');
+      renderCategoryTabs();
+      renderServiceMenu();
+      renderPolicy();
+      renderSelectionSummary();
+    }
+
+    /* ==================== Lightbox 大圖彈窗 ==================== */
+    function openLightbox(galleryType, index) {
+      const list = galleryType === 'portfolio' ? appState.portfolioGallery : appState.featuredGallery;
+      const item = Array.isArray(list) ? list[index] : null;
+      if (!item || !item.imageData) return;
+      document.getElementById('lightboxImg').src = item.imageData;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    /* ==================== 預約資料填寫與 WhatsApp / 訂單寫入 ==================== */
+    function initDateInput() {
+      const input = document.getElementById('custDate');
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      input.min = todayStr;
+      if (!input.value) input.value = todayStr;
+      updateWeekdayDisplay();
+    }
+
+    function updateWeekdayDisplay() {
+      const val = document.getElementById('custDate').value;
+      const badge = document.getElementById('weekdayBadge');
+      if (!val) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const parts = val.split('-').map(Number);
+      if (parts.length !== 3) return;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      badge.textContent = weekdays[d.getDay()] || '';
+      badge.classList.remove('hidden');
+    }
+
+    function setCustomerRole(role) {
+      customerRole = role;
+      const newBtn = document.getElementById('roleNewBtn');
+      const vipBtn = document.getElementById('roleVipBtn');
+      const activeCls = 'border border-milkTea bg-peachCream text-milkTeaDark rounded-xl py-2.5 px-2 text-xs font-bold text-center cursor-pointer transition';
+      const normalCls = 'border border-dashedBorder bg-creamCard text-caramel rounded-xl py-2.5 px-2 text-xs font-bold text-center cursor-pointer transition';
+      newBtn.className = role === 'new' ? activeCls : normalCls;
+      vipBtn.className = role === 'vip' ? activeCls : normalCls;
+      renderServiceMenu();
+      renderSelectionSummary();
+    }
+
+    function toggleInlinePolicyInBooking() {
+      const box = document.getElementById('inlineBookingPolicyBox');
+      if (!box) return;
+      box.textContent = appState.policyText;
+      box.classList.toggle('hidden');
+    }
+
+    function updatePolicyAgreeState() {
+      const checkbox = document.getElementById('policyAgreeCheckbox');
+      const submitBtn = document.getElementById('submitWaBtn');
+      const hint = document.getElementById('policyRequiredHint');
+      if (!checkbox || !submitBtn) return;
+
+      if (checkbox.checked) {
+        submitBtn.disabled = false;
+        submitBtn.className = 'w-full bg-waGreen hover:bg-waGreenDark active:scale-[0.99] transition text-white rounded-full py-3.5 px-4 text-sm font-bold shadow-[0_4px_14px_rgba(37,211,102,0.34)] cursor-pointer';
+        if (hint) hint.classList.add('hidden');
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.className = 'w-full bg-waGreen/45 text-white rounded-full py-3.5 px-4 text-sm font-bold cursor-not-allowed transition';
+        if (hint) hint.classList.remove('hidden');
+      }
+    }
+
+    function openBookingModal() {
+      initDateInput();
+      renderSelectionSummary();
+      updatePolicyAgreeState();
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function formatDisplayDate(isoDate) {
+      const parts = String(isoDate).split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      return `${parts[0]}年${parts[1]}月${parts[2]}日（${weekdays[d.getDay()]}）`;
+    }
+
+    function formatWhatsAppDestinationNumber(rawNum) {
+      const digits = String(rawNum || '56069229').replace(/[^\d]/g, '');
+      if (!digits) return '85256069229';
+      if (digits.length === 8) return `852${digits}`;
+      return digits;
+    }
+
+    function buildBookingPayload() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const dateVal = document.getElementById('custDate').value;
+      const timeSlot = document.getElementById('custTimeSlot').value;
+      const rawNote = document.getElementById('custNote').value.trim();
+      const agreed = document.getElementById('policyAgreeCheckbox').checked;
+
+      if (!name) {
+        showToast('⚠️ 請填寫客人稱呼');
+        document.getElementById('custName').focus();
+        return null;
+      }
+      if (!phone) {
+        showToast('⚠️ 請填寫聯絡電話');
+        document.getElementById('custPhone').focus();
+        return null;
+      }
+      if (!dateVal) {
+        showToast('⚠️ 請選擇預約日期');
+        return null;
+      }
+      if (!agreed) {
+        showToast('⚠️ 請先勾選已閱讀並同意預約須知 Policy');
+        return null;
+      }
+
+      const identityLabel = customerRole === 'vip' ? '熟客' : '新客';
+      const { chosen, total } = computeSelectionStats();
+
+      const bulletListOfItemsOrNone = chosen.length > 0
+        ? chosen.map(item => `・${item.name} (${item.free ? '免費' : `$${item.effectivePrice}`})`).join('\n')
+        : '・待傳送款式圖報價';
+
+      const notesOrDefault = rawNote || '稍後於此對話傳送心儀款式圖報價❤️';
+      const formattedDateWithWeekday = formatDisplayDate(dateVal);
+
+      const bookingRecord = {
+        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        customerName: name,
+        phone: phone,
+        identity: identityLabel,
+        date: dateVal,
+        formattedDate: formattedDateWithWeekday,
+        time: timeSlot,
+        servicesSummary: bulletListOfItemsOrNone,
+        total: total,
+        notes: notesOrDefault,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      const message = [
+        '🤍 Bubear.studio 預約查詢 🤍',
+        '━━━━━━━━━━━━━━',
+        `客人稱呼：${name}`,
+        `聯絡電話：${phone}`,
+        `客人身份：${identityLabel}`,
+        `預約日期：${formattedDateWithWeekday}`,
+        `預約時段：${timeSlot}`,
+        '預約項目：',
+        bulletListOfItemsOrNone,
+        `預算參考：$${total} （最終以店主報價為準）`,
+        '已閱讀並同意預約須知 Policy：是 ✅',
+        '',
+        '客人備注：',
+        notesOrDefault,
+        '━━━━━━━━━━━━━━'
+      ].join('\n');
+
+      return { bookingRecord, message };
+    }
+
+    function persistOrderRecord(orderRecord) {
+      try {
+        if (!Array.isArray(appState.orders)) appState.orders = [];
+        const signature = `${orderRecord.customerName}|${orderRecord.phone}|${orderRecord.date}|${orderRecord.time}|${orderRecord.servicesSummary}`;
+        if (signature === lastSavedOrderSignature) return;
+        const alreadyExists = appState.orders.some(
+          o => o.customerName === orderRecord.customerName &&
+               o.phone === orderRecord.phone &&
+               o.date === orderRecord.date &&
+               o.time === orderRecord.time &&
+               o.servicesSummary === orderRecord.servicesSummary
+        );
+        if (alreadyExists) {
+          lastSavedOrderSignature = signature;
+          return;
+        }
+        lastSavedOrderSignature = signature;
+        appState.orders.unshift(orderRecord);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyBookingOnly() {
+      const payload = buildBookingPayload();
+      if (!payload) return;
+      copyTextSafe(payload.message);
+      showToast('📋 已複製預約查詢文字！');
+    }
+
+    function submitWhatsAppBooking() {
+      const payload = buildBookingPayload();
+      if (!payload) return;
+
+      persistOrderRecord(payload.bookingRecord);
+
+      preparedWhatsAppText = payload.message;
+      copyTextSafe(payload.message);
+
+      const waDest = formatWhatsAppDestinationNumber(appState.whatsappNumber);
+      const waUrl = `https://wa.me/${waDest}?text=${encodeURIComponent(payload.message)}`;
+
+      document.getElementById('waMessagePreview').textContent = payload.message;
+      document.getElementById('waJumpBtn').href = waUrl;
+
+      const modal = document.getElementById('waResultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      try {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (e) {}
+    }
+
+    function reCopyPreparedWa() {
+      if (!preparedWhatsAppText) return;
+      copyTextSafe(preparedWhatsAppText);
+      showToast('📋 已再次複製預約文字！');
+    }
+
+    function closeWaResultModal() {
+      const modal = document.getElementById('waResultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ==================== 店主後台密碼與管理 ==================== */
+    function openPasswordModal() {
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('passwordErrorMsg');
+      input.value = '';
+      err.classList.add('hidden');
+      const modal = document.getElementById('passwordModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('passwordModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyAdminPassword() {
+      const val = document.getElementById('adminPasswordInput').value;
+      const err = document.getElementById('passwordErrorMsg');
+      if (val === ADMIN_SECRET) {
+        err.classList.add('hidden');
+        closePasswordModal();
+        openAdminModal();
+      } else {
+        err.classList.remove('hidden');
+        document.getElementById('adminPasswordInput').select();
+      }
+    }
+
+    function openAdminModal() {
+      draftAdminState = JSON.parse(JSON.stringify(appState));
+      if (!Array.isArray(draftAdminState.orders)) draftAdminState.orders = [];
+      currentAdminTab = 'orders';
+      orderFilterStatus = 'ALL';
+      orderSearchQuery = '';
+      editingOrderId = null;
+      isPasteImportOpen = false;
+      isManualAddOrderOpen = false;
+      updateAdminTabStyles();
+      renderAdminTabContent();
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      draftAdminState = null;
+      editingOrderId = null;
+      isPasteImportOpen = false;
+      isManualAddOrderOpen = false;
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateAdminTabStyles() {
+      document.querySelectorAll('#adminTabBar .admin-tab').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === currentAdminTab;
+        btn.className = isCurrent
+          ? 'admin-tab shrink-0 bg-caramel text-white rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer'
+          : 'admin-tab shrink-0 bg-creamCard border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer';
+      });
+    }
+
+    function syncDraftFromCurrentTabInputs() {
+      if (!draftAdminState) return;
+
+      if (currentAdminTab === 'basic') {
+        const brandEl = document.getElementById('draft_brand_name');
+        const subEl = document.getElementById('draft_subtitle');
+        const waEl = document.getElementById('draft_wa_number');
+        const igEl = document.getElementById('draft_ig_handle');
+        const hlEl = document.getElementById('draft_ig_highlight_url');
+        const footerEl = document.getElementById('draft_footer_slogan');
+        const noteEl = document.getElementById('draft_owner_note');
+        const polEl = document.getElementById('draft_policy_text');
+
+        if (brandEl) draftAdminState.brandName = brandEl.value.trim() || 'Bubear.studio';
+        if (subEl) draftAdminState.subtitle = subEl.value.trim();
+        if (waEl) draftAdminState.whatsappNumber = waEl.value.trim() || '56069229';
+        if (igEl) draftAdminState.igHandle = igEl.value.trim() || '@bubear.nail';
+        if (hlEl) draftAdminState.igHighlightUrl = hlEl.value.trim() || 'https://www.instagram.com/bubear.nail/';
+        if (footerEl) draftAdminState.footerSlogan = footerEl.value.trim() || '一人預約制工作室 · 只限 WhatsApp 聯絡🫶';
+        if (noteEl) draftAdminState.ownerNote = noteEl.value;
+        if (polEl) draftAdminState.policyText = polEl.value;
+      } else if (currentAdminTab === 'services') {
+        draftAdminState.services.forEach((srv, idx) => {
+          const catEl = document.getElementById(`draft_srv_cat_${idx}`);
+          if (!catEl) return;
+          srv.category = catEl.value;
+          srv.name = document.getElementById(`draft_srv_name_${idx}`).value.trim() || srv.name;
+          const descEl = document.getElementById(`draft_srv_desc_${idx}`);
+          if (descEl) srv.desc = descEl.value.trim();
+          srv.price = Number(document.getElementById(`draft_srv_price_${idx}`).value) || 0;
+          srv.priceLabel = document.getElementById(`draft_srv_label_${idx}`).value.trim() || `$${srv.price}`;
+          srv.returnCustomerFree = Boolean(document.getElementById(`draft_srv_own_${idx}`).checked);
+        });
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      syncDraftFromCurrentTabInputs();
+      currentAdminTab = tabName;
+      editingOrderId = null;
+      isPasteImportOpen = false;
+      isManualAddOrderOpen = false;
+      updateAdminTabStyles();
+      renderAdminTabContent();
+    }
+
+    /* ==================== 後台：訂單管理與 WhatsApp 查詢單解析 ==================== */
+    function togglePasteImportDrawer() {
+      isPasteImportOpen = !isPasteImportOpen;
+      if (isPasteImportOpen) isManualAddOrderOpen = false;
+      renderAdminTabContent();
+    }
+
+    function toggleManualAddOrderDrawer() {
+      isManualAddOrderOpen = !isManualAddOrderOpen;
+      if (isManualAddOrderOpen) isPasteImportOpen = false;
+      renderAdminTabContent();
+    }
+
+    function parseWhatsAppInquiryText(rawText) {
+      const text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!text) return null;
+
+      const getField = label => {
+        const regex = new RegExp(`^\\s*${label}\\s*[：:]\\s*(.+)$`, 'm');
+        const m = text.match(regex);
+        return m ? m[1].trim() : '';
+      };
+
+      const customerName = getField('客人稱呼');
+      const phone = getField('聯絡電話');
+      const identityRaw = getField('客人身份');
+      const identity = identityRaw.includes('熟') ? '熟客' : '新客';
+
+      const dateRaw = getField('預約日期');
+      let isoDate = '';
+      const cnDateMatch = dateRaw.match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+      if (cnDateMatch) {
+        isoDate = `${cnDateMatch[1]}-${String(cnDateMatch[2]).padStart(2, '0')}-${String(cnDateMatch[3]).padStart(2, '0')}`;
+      } else {
+        const isoMatch = dateRaw.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (isoMatch) {
+          isoDate = `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
+        }
+      }
+      if (!isoDate) {
+        const now = new Date();
+        isoDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+
+      const time = getField('預約時段') || '13:30';
+
+      let servicesSummary = '';
+      const itemsBlockMatch = text.match(/預約項目\s*[：:]\s*\n([\s\S]*?)(?=\n\s*預算參考\s*[：:]|\n\s*已閱讀|\n\s*客人備注|\n\s*━|$)/);
+      if (itemsBlockMatch && itemsBlockMatch[1]) {
+        servicesSummary = itemsBlockMatch[1].split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+      }
+      if (!servicesSummary) servicesSummary = '・待傳送款式圖報價';
+
+      const budgetRaw = getField('預算參考');
+      const budgetMatch = budgetRaw.match(/\$\s*(\d+(?:\.\d+)?)/) || budgetRaw.match(/(\d+(?:\.\d+)?)/);
+      const total = budgetMatch ? Number(budgetMatch[1]) : 0;
+
+      let notes = '';
+      const notesBlockMatch = text.match(/客人備注\s*[：:]\s*\n?([\s\S]*?)(?=\n\s*━|$)/);
+      if (notesBlockMatch && notesBlockMatch[1]) {
+        notes = notesBlockMatch[1].trim();
+      }
+
+      if (!customerName && !phone && !dateRaw) return null;
+
+      return {
+        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        customerName: customerName || '未填寫稱呼',
+        phone: phone || '',
+        identity,
+        date: isoDate,
+        formattedDate: formatDisplayDate(isoDate),
+        time,
+        servicesSummary,
+        total,
+        notes,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function importOrderFromPastedWhatsApp() {
+      const textarea = document.getElementById('pasteWhatsAppOrderInput');
+      if (!textarea) return;
+      const parsed = parseWhatsAppInquiryText(textarea.value);
+      if (!parsed) {
+        showToast('⚠️ 無法識別查詢單格式，請貼上完整的 WhatsApp 預約查詢訊息');
+        return;
+      }
+      if (!Array.isArray(draftAdminState.orders)) draftAdminState.orders = [];
+      draftAdminState.orders.unshift(parsed);
+      isPasteImportOpen = false;
+      renderAdminTabContent();
+      showToast(`✅ 已匯入 ${parsed.customerName} 的預約訂單（記得按頂部 Save 儲存）`);
+    }
+
+    function submitManualNewOrderForm() {
+      const name = document.getElementById('new_ord_name').value.trim();
+      const phone = document.getElementById('new_ord_phone').value.trim();
+      const identity = document.getElementById('new_ord_identity').value;
+      const dateVal = document.getElementById('new_ord_date').value;
+      const timeVal = document.getElementById('new_ord_time').value.trim() || '13:30';
+      const servicesVal = document.getElementById('new_ord_services').value.trim() || '・單色／閃粉／貓眼（包跳1色） ($260)';
+      const totalVal = Number(document.getElementById('new_ord_total').value) || 0;
+      const notesVal = document.getElementById('new_ord_notes').value.trim();
+
+      if (!name) {
+        showToast('⚠️ 請填寫客人稱呼');
+        return;
+      }
+      const now = new Date();
+      const isoDate = dateVal || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const newOrder = {
+        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        customerName: name,
+        phone: phone,
+        identity: identity,
+        date: isoDate,
+        formattedDate: formatDisplayDate(isoDate),
+        time: timeVal,
+        servicesSummary: servicesVal,
+        total: totalVal,
+        notes: notesVal,
+        status: 'confirmed',
+        createdAt: new Date().toISOString()
+      };
+      draftAdminState.orders.unshift(newOrder);
+      isManualAddOrderOpen = false;
+      renderAdminTabContent();
+      showToast(`✅ 已新增 ${name} 的訂單（記得按頂部 Save 儲存）`);
+    }
+
+    function setOrderFilter(statusKey) {
+      orderFilterStatus = statusKey;
+      renderAdminTabContent();
+    }
+
+    function handleOrderSearch(val) {
+      orderSearchQuery = String(val || '').trim().toLowerCase();
+      renderAdminTabContent();
+    }
+
+    function updateDraftOrderStatus(orderId, newStatus) {
+      const ord = draftAdminState.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = newStatus;
+      renderAdminTabContent();
+    }
+
+    function toggleEditDraftOrder(orderId) {
+      editingOrderId = editingOrderId === orderId ? null : orderId;
+      renderAdminTabContent();
+    }
+
+    function saveEditedDraftOrder(orderId) {
+      const ord = draftAdminState.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const nameEl = document.getElementById(`ord_edit_name_${orderId}`);
+      const phoneEl = document.getElementById(`ord_edit_phone_${orderId}`);
+      const idEl = document.getElementById(`ord_edit_identity_${orderId}`);
+      const dateEl = document.getElementById(`ord_edit_date_${orderId}`);
+      const timeEl = document.getElementById(`ord_edit_time_${orderId}`);
+      const srvEl = document.getElementById(`ord_edit_services_${orderId}`);
+      const totalEl = document.getElementById(`ord_edit_total_${orderId}`);
+      const notesEl = document.getElementById(`ord_edit_notes_${orderId}`);
+
+      if (nameEl) ord.customerName = nameEl.value.trim() || ord.customerName;
+      if (phoneEl) ord.phone = phoneEl.value.trim() || ord.phone;
+      if (idEl) ord.identity = idEl.value;
+      if (dateEl && dateEl.value) {
+        ord.date = dateEl.value;
+        ord.formattedDate = formatDisplayDate(dateEl.value);
+      }
+      if (timeEl) ord.time = timeEl.value.trim() || ord.time;
+      if (srvEl) ord.servicesSummary = srvEl.value.trim() || '・待傳送款式圖報價';
+      if (totalEl) ord.total = Number(totalEl.value) || 0;
+      if (notesEl) ord.notes = notesEl.value.trim();
+
+      editingOrderId = null;
+      renderAdminTabContent();
+      showToast('✅ 訂單資料已更新（記得按頂部 Save 儲存）');
+    }
+
+    function deleteDraftOrder(orderId) {
+      draftAdminState.orders = draftAdminState.orders.filter(o => o.id !== orderId);
+      if (editingOrderId === orderId) editingOrderId = null;
+      renderAdminTabContent();
+      showToast('🗑️ 已移除訂單（按 Save 確認變更）');
+    }
+
+    function renderOrdersAdminTab(container) {
+      const allOrders = Array.isArray(draftAdminState.orders) ? draftAdminState.orders : [];
+      const totalCount = allOrders.length;
+      const pendingCount = allOrders.filter(o => o.status === 'pending').length;
+      const confirmedCount = allOrders.filter(o => o.status === 'confirmed').length;
+      const completedCount = allOrders.filter(o => o.status === 'completed').length;
+
+      const filtered = allOrders.filter(o => {
+        const matchStatus = orderFilterStatus === 'ALL' || o.status === orderFilterStatus;
+        if (!matchStatus) return false;
+        if (!orderSearchQuery) return true;
+        const hay = `${o.customerName} ${o.phone} ${o.servicesSummary} ${o.date}`.toLowerCase();
+        return hay.includes(orderSearchQuery);
+      });
+
+      const filterPills = [
+        { key: 'ALL', label: `全部 (${totalCount})` },
+        { key: 'pending', label: `⏳ 待確認 (${pendingCount})` },
+        { key: 'confirmed', label: `✅ 已確認 (${confirmedCount})` },
+        { key: 'completed', label: `💅 已完成 (${completedCount})` },
+        { key: 'cancelled', label: '❌ 已取消' }
+      ];
+
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      const ordersHtml = filtered.length === 0
+        ? `<div class="bg-creamCard border border-dashed border-dashedBorder rounded-2xl p-6 text-center text-xs text-mocha">
+             暫無符合條件的預約訂單 🤍<br/>客人送出預約時會自動出現於此，或按上方「📥 貼上查詢單」／「＋ 手動新增訂單」建立。
+           </div>`
+        : filtered.map(ord => {
+            const st = ORDER_STATUS_META[ord.status] || ORDER_STATUS_META.pending;
+            const gcalUrl = buildGoogleCalendarUrl(ord);
+            const waCleanPhone = formatWhatsAppDestinationNumber(ord.phone);
+            const waChatUrl = `https://wa.me/${waCleanPhone}`;
+            const isEditing = editingOrderId === ord.id;
+
+            if (isEditing) {
+              return `
+                <div class="bg-creamCard border-2 border-milkTea rounded-2xl p-3.5 space-y-2.5 text-xs">
+                  <div class="flex items-center justify-between font-bold text-caramel">
+                    <span>✏️ 編輯預約訂單</span>
+                    <button type="button" onclick="toggleEditDraftOrder('${ord.id}')" class="text-mocha hover:text-caramel cursor-pointer">取消</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">客人稱呼</label>
+                      <input type="text" id="ord_edit_name_${ord.id}" value="${escapeHtml(ord.customerName)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">聯絡電話</label>
+                      <input type="text" id="ord_edit_phone_${ord.id}" value="${escapeHtml(ord.phone)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">身份</label>
+                      <select id="ord_edit_identity_${ord.id}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel">
+                        <option value="新客" ${ord.identity === '新客' ? 'selected' : ''}>新客</option>
+                        <option value="熟客" ${ord.identity === '熟客' ? 'selected' : ''}>熟客</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">預約日期</label>
+                      <input type="date" id="ord_edit_date_${ord.id}" value="${escapeHtml(ord.date)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">預約時段</label>
+                      <input type="text" id="ord_edit_time_${ord.id}" value="${escapeHtml(ord.time)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-mocha mb-0.5">預約項目</label>
+                    <textarea id="ord_edit_services_${ord.id}" rows="3" class="w-full bg-creamBg border border-dashedBorder rounded-xl p-2 text-xs text-caramel">${escapeHtml(ord.servicesSummary)}</textarea>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">預算參考 ($)</label>
+                      <input type="number" id="ord_edit_total_${ord.id}" value="${Number(ord.total) || 0}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-mocha mb-0.5">備注</label>
+                      <input type="text" id="ord_edit_notes_${ord.id}" value="${escapeHtml(ord.notes)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                    </div>
+                  </div>
+                  <button type="button" onclick="saveEditedDraftOrder('${ord.id}')" class="w-full bg-milkTea hover:bg-milkTeaDark text-white rounded-full py-2 text-xs font-bold cursor-pointer">
+                    確認修改訂單資料
+                  </button>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-sm font-bold text-caramel">${escapeHtml(ord.customerName)}</span>
+                      <span class="text-[11px] bg-peachCream text-milkTeaDark font-bold px-2 py-0.5 rounded-full">${escapeHtml(ord.identity)}</span>
+                    </div>
+                    <div class="text-xs text-mocha mt-0.5">📞 ${escapeHtml(ord.phone)}</div>
+                  </div>
+                  <select onchange="updateDraftOrderStatus('${ord.id}', this.value)" class="border rounded-full px-2.5 py-1 text-[11px] font-bold cursor-pointer ${st.badgeCls}">
+                    <option value="pending" ${ord.status === 'pending' ? 'selected' : ''}>⏳ 待確認</option>
+                    <option value="confirmed" ${ord.status === 'confirmed' ? 'selected' : ''}>✅ 已確認</option>
+                    <option value="completed" ${ord.status === 'completed' ? 'selected' : ''}>💅 已完成</option>
+                    <option value="cancelled" ${ord.status === 'cancelled' ? 'selected' : ''}>❌ 已取消</option>
+                  </select>
+                </div>
+
+                <div class="bg-creamBg border border-dashed border-dashedBorder rounded-xl p-2.5 text-xs text-caramel space-y-1">
+                  <div class="font-bold text-milkTeaDark">🗓️ ${escapeHtml(ord.formattedDate || ord.date)} · ${escapeHtml(ord.time)}</div>
+                  <div class="whitespace-pre-line leading-relaxed text-[11.5px]">${escapeHtml(ord.servicesSummary)}</div>
+                  <div class="pt-1 border-t border-dashed border-dashedBorder flex items-center justify-between font-bold">
+                    <span>預算參考：$${Number(ord.total) || 0}</span>
+                  </div>
+                  ${ord.notes ? `<div class="text-[11px] text-mocha">📝 備注：${escapeHtml(ord.notes)}</div>` : ''}
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                  <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-peachCream hover:bg-[#F2E1D2] border border-dashedBorder text-caramel rounded-full py-2 px-2.5 text-[11.5px] font-bold">
+                    📅 加入 Google 日曆
+                  </a>
+                  <a href="${waChatUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-waGreen hover:bg-waGreenDark text-white rounded-full py-2 px-2.5 text-[11.5px] font-bold">
+                    💬 WhatsApp 聯絡
+                  </a>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-0.5">
+                  <button type="button" onclick="toggleEditDraftOrder('${ord.id}')" class="text-[11px] text-mocha hover:text-caramel underline cursor-pointer">✏️ 編輯</button>
+                  <button type="button" onclick="deleteDraftOrder('${ord.id}')" class="text-[11px] text-red-500 hover:text-red-700 underline cursor-pointer">🗑️ 刪除</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-2">
+            <div class="text-[10px] text-mocha">全部訂單</div>
+            <div class="text-sm font-bold text-caramel">${totalCount}</div>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-2">
+            <div class="text-[10px] text-amber-700">⏳ 待確認</div>
+            <div class="text-sm font-bold text-amber-800">${pendingCount}</div>
+          </div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-2">
+            <div class="text-[10px] text-emerald-700">✅ 已確認</div>
+            <div class="text-sm font-bold text-emerald-800">${confirmedCount}</div>
+          </div>
+          <div class="bg-peachCream/80 border border-dashedBorder rounded-2xl p-2">
+            <div class="text-[10px] text-mocha">💅 已完成</div>
+            <div class="text-sm font-bold text-caramel">${completedCount}</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex gap-1.5">
+            <button type="button" onclick="togglePasteImportDrawer()" class="flex-1 bg-milkTea hover:bg-milkTeaDark text-white rounded-full py-2 px-3 text-xs font-bold shadow-2xs cursor-pointer">
+              📥 貼上 WhatsApp 查詢單匯入
+            </button>
+            <button type="button" onclick="toggleManualAddOrderDrawer()" class="shrink-0 bg-peachCream hover:bg-[#F2E1D2] border border-dashedBorder text-caramel rounded-full px-3 py-2 text-xs font-bold cursor-pointer">
+              ＋ 手動新增訂單
+            </button>
+          </div>
+
+          ${isPasteImportOpen ? `
+            <div class="bg-creamCard border-2 border-milkTea rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-caramel">📥 貼上客人傳送的 WhatsApp 預約查詢單</span>
+                <button type="button" onclick="togglePasteImportDrawer()" class="text-[11px] text-mocha hover:text-caramel cursor-pointer">✕ 收起</button>
+              </div>
+              <textarea id="pasteWhatsAppOrderInput" rows="6" placeholder="將客人於 WhatsApp 傳送的「🤍 Bubear.studio 預約查詢 🤍」整段貼在此處，系統會自動識別稱呼、電話、日期、時段、項目與預算..." class="w-full bg-creamBg border border-dashedBorder rounded-xl p-2.5 text-xs text-caramel leading-relaxed focus:outline-none focus:border-milkTea"></textarea>
+              <button type="button" onclick="importOrderFromPastedWhatsApp()" class="w-full bg-milkTea hover:bg-milkTeaDark text-white rounded-full py-2 text-xs font-bold cursor-pointer">
+                ✨ 自動解析並建立訂單
+              </button>
+            </div>
+          ` : ''}
+
+          ${isManualAddOrderOpen ? `
+            <div class="bg-creamCard border-2 border-milkTea rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between font-bold text-caramel">
+                <span>＋ 手動新增預約訂單</span>
+                <button type="button" onclick="toggleManualAddOrderDrawer()" class="text-[11px] text-mocha hover:text-caramel cursor-pointer">✕ 收起</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="new_ord_name" placeholder="客人稱呼（如：Chloe）" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                <input type="text" id="new_ord_phone" placeholder="聯絡電話（如：91234567）" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <select id="new_ord_identity" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel">
+                  <option value="新客">新客</option>
+                  <option value="熟客">熟客</option>
+                </select>
+                <input type="date" id="new_ord_date" value="${todayIso}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel" />
+                <input type="text" id="new_ord_time" value="13:30" placeholder="13:30" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2 py-1.5 text-xs text-caramel" />
+              </div>
+              <textarea id="new_ord_services" rows="2" placeholder="・單色／閃粉／貓眼（包跳1色） ($260)" class="w-full bg-creamBg border border-dashedBorder rounded-xl p-2 text-xs text-caramel">・單色／閃粉／貓眼（包跳1色） ($260)</textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" id="new_ord_total" value="260" placeholder="預算金額" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+                <input type="text" id="new_ord_notes" placeholder="備注（選填）" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+              </div>
+              <button type="button" onclick="submitManualNewOrderForm()" class="w-full bg-milkTea hover:bg-milkTeaDark text-white rounded-full py-2 text-xs font-bold cursor-pointer">
+                確認新增訂單
+              </button>
+            </div>
+          ` : ''}
+
+          <input type="text" value="${escapeHtml(orderSearchQuery)}" oninput="handleOrderSearch(this.value)" placeholder="🔍 搜尋客人稱呼或電話..." class="w-full bg-creamCard border border-dashedBorder rounded-full px-3.5 py-2 text-xs text-caramel focus:outline-none focus:border-milkTea" />
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${filterPills.map(p => `
+            <button type="button" onclick="setOrderFilter('${p.key}')" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold border cursor-pointer ${orderFilterStatus === p.key ? 'bg-milkTea text-white border-milkTea' : 'bg-creamCard text-caramel border-dashedBorder'}">
+              ${p.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="space-y-2.5">${ordersHtml}</div>
+      `;
+    }
+
+    function renderAdminTabContent() {
+      const container = document.getElementById('adminTabContent');
+      if (!container || !draftAdminState) return;
+
+      if (currentAdminTab === 'orders') {
+        renderOrdersAdminTab(container);
+        return;
+      }
+
+      if (currentAdminTab === 'services') {
+        const categories = ['手部美甲', '足部美甲', '卸甲及加購', '角蛋白美睫'];
+        const listHtml = draftAdminState.services.map((srv, idx) => `
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-bold text-caramel">服務 #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                ${idx > 0 ? `<button type="button" onclick="moveDraftService(${idx}, -1)" class="bg-peachCream text-caramel border border-dashedBorder rounded-full w-6 h-6 text-[11px] font-bold cursor-pointer">↑</button>` : ''}
+                ${idx < draftAdminState.services.length - 1 ? `<button type="button" onclick="moveDraftService(${idx}, 1)" class="bg-peachCream text-caramel border border-dashedBorder rounded-full w-6 h-6 text-[11px] font-bold cursor-pointer">↓</button>` : ''}
+                <button type="button" onclick="deleteDraftService(${idx})" class="bg-red-50 text-red-600 border border-red-200 rounded-full px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer">刪除</button>
+              </div>
+            </div>
+            <select id="draft_srv_cat_${idx}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel">
+              ${categories.map(c => `<option value="${c}" ${srv.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input type="text" id="draft_srv_name_${idx}" value="${escapeHtml(srv.name)}" placeholder="服務項目名稱" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+            <input type="text" id="draft_srv_desc_${idx}" value="${escapeHtml(srv.desc || '')}" placeholder="簡短服務說明（選填）" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" id="draft_srv_price_${idx}" value="${Number(srv.price) || 0}" placeholder="計算金額 (數字)" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+              <input type="text" id="draft_srv_label_${idx}" value="${escapeHtml(srv.priceLabel)}" placeholder="顯示價錢 (如 $380)" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-2.5 py-1.5 text-xs text-caramel" />
+            </div>
+            <label class="flex items-center gap-2 text-[11.5px] text-mocha cursor-pointer">
+              <input type="checkbox" id="draft_srv_own_${idx}" ${srv.returnCustomerFree ? 'checked' : ''} class="accent-milkTea" />
+              <span>設為「熟客續做服務自動免費」（選熟客且加選其他服務時自動計 $0）</span>
+            </label>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-caramel">共 ${draftAdminState.services.length} 項服務</span>
+            <button type="button" onclick="addDraftService()" class="bg-peachCream hover:bg-[#F2E1D2] border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">
+              ＋ 新增服務項目
+            </button>
+          </div>
+          <div class="space-y-2.5">${listHtml}</div>
+        `;
+        return;
+      }
+
+      if (currentAdminTab === 'featured' || currentAdminTab === 'portfolio') {
+        const isPortfolio = currentAdminTab === 'portfolio';
+        const galleryKey = isPortfolio ? 'portfolioGallery' : 'featuredGallery';
+        const sectionTitle = isPortfolio ? '🎨 店主作品集（純圖片上傳）' : '❤️ 每月精選款式（純圖片上傳）';
+        const emptyLabel = isPortfolio ? '暫未上傳任何作品圖片' : '暫未上傳任何精選相片';
+        const photos = draftAdminState[galleryKey] || [];
+
+        const gridHtml = photos.length === 0
+          ? `<div class="border border-dashed border-dashedBorder rounded-2xl p-6 text-center text-xs text-mocha bg-creamBg">${emptyLabel}</div>`
+          : `<div class="grid grid-cols-3 gap-2">
+              ${photos.map((item, idx) => `
+                <div class="relative aspect-square rounded-2xl overflow-hidden border border-dashedBorder bg-peachCream">
+                  <img src="${item.imageData}" alt="" class="w-full h-full object-cover block" />
+                  <div class="absolute inset-x-1 bottom-1 flex items-center justify-between gap-1">
+                    <div class="flex gap-1">
+                      ${idx > 0 ? `<button type="button" onclick="moveDraftGalleryPhoto('${galleryKey}', ${idx}, -1)" class="bg-creamCard/95 text-caramel border border-dashedBorder rounded-full w-6 h-6 text-[11px] font-bold cursor-pointer">←</button>` : ''}
+                      ${idx < photos.length - 1 ? `<button type="button" onclick="moveDraftGalleryPhoto('${galleryKey}', ${idx}, 1)" class="bg-creamCard/95 text-caramel border border-dashedBorder rounded-full w-6 h-6 text-[11px] font-bold cursor-pointer">→</button>` : ''}
+                    </div>
+                    <button type="button" onclick="deleteDraftGalleryPhoto('${galleryKey}', ${idx})" class="bg-red-500/95 text-white rounded-full px-2 py-0.5 text-[10px] font-bold cursor-pointer">刪除</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+
+        container.innerHTML = `
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-caramel">${sectionTitle}</div>
+                <div class="text-[11px] text-mocha">支援多圖上傳，系統自動壓縮優化</div>
+              </div>
+              <label class="shrink-0 bg-peachCream hover:bg-[#F2E1D2] border border-dashedBorder text-caramel rounded-full px-3.5 py-2 text-xs font-bold cursor-pointer">
+                ＋ 上傳相片
+                <input type="file" accept="image/*" multiple onchange="handleDraftGalleryUpload(event, '${galleryKey}')" class="hidden" />
+              </label>
+            </div>
+            ${gridHtml}
+          </div>
+        `;
+        return;
+      }
+
+      if (currentAdminTab === 'basic') {
+        container.innerHTML = `
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-caramel">🐻 工作室圓形貼頭</div>
+            <div class="flex items-center gap-2">
+              <label class="bg-peachCream hover:bg-[#F2E1D2] border border-dashedBorder text-caramel rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">
+                上傳自訂頭像
+                <input type="file" accept="image/*" onchange="handleDraftAvatarUpload(event)" class="hidden" />
+              </label>
+              ${draftAdminState.avatarData ? `<button type="button" onclick="clearDraftAvatar()" class="bg-red-50 text-red-600 border border-red-200 rounded-full px-3 py-1.5 text-xs cursor-pointer">還原預設小熊插畫</button>` : ''}
+            </div>
+          </div>
+
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">工作室名稱</label>
+              <input type="text" id="draft_brand_name" value="${escapeHtml(draftAdminState.brandName)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">副標題</label>
+              <input type="text" id="draft_subtitle" value="${escapeHtml(draftAdminState.subtitle)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">店主 WhatsApp 電話（預設 56069229）</label>
+              <input type="text" id="draft_wa_number" value="${escapeHtml(draftAdminState.whatsappNumber)}" placeholder="56069229" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">Instagram 帳號</label>
+              <input type="text" id="draft_ig_handle" value="${escapeHtml(draftAdminState.igHandle)}" placeholder="@bubear.nail" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">IG Highlight 時間表跳轉網址</label>
+              <input type="url" id="draft_ig_highlight_url" value="${escapeHtml(draftAdminState.igHighlightUrl)}" placeholder="https://www.instagram.com/bubear.nail/" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-caramel mb-1">頁尾標語</label>
+              <input type="text" id="draft_footer_slogan" value="${escapeHtml(draftAdminState.footerSlogan)}" class="w-full bg-creamBg border border-dashedBorder rounded-xl px-3 py-2 text-xs text-caramel" />
+            </div>
+          </div>
+
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-caramel">🌸 店主的小話兒 🌸</label>
+            <textarea id="draft_owner_note" rows="5" class="w-full bg-creamBg border border-dashedBorder rounded-xl p-2.5 text-xs text-caramel leading-relaxed">${escapeHtml(draftAdminState.ownerNote)}</textarea>
+          </div>
+
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-caramel">🎀 預約須知 Policy 條款內容</label>
+            <textarea id="draft_policy_text" rows="8" class="w-full bg-creamBg border border-dashedBorder rounded-xl p-3 text-xs text-caramel leading-relaxed">${escapeHtml(draftAdminState.policyText)}</textarea>
+          </div>
+
+          <div class="bg-creamCard border border-dashedBorder rounded-2xl p-3.5 text-center">
+            <button type="button" onclick="resetDraftToDefaults()" class="bg-red-50 text-red-600 border border-red-200 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer">
+              ↺ 還原所有設定為初始預設值
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    async function handleDraftGalleryUpload(event, galleryKey) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !draftAdminState) return;
+      if (!Array.isArray(draftAdminState[galleryKey])) draftAdminState[galleryKey] = [];
+      showToast('⏳ 正在處理圖片...');
+      try {
+        for (const file of files) {
+          const compressed = await compressImageFile(file, 700, 0.74);
+          draftAdminState[galleryKey].push({
+            id: (galleryKey === 'portfolioGallery' ? 'pf_' : 'fg_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            imageData: compressed
+          });
+        }
+        renderAdminTabContent();
+        showToast('📸 圖片已加入，記得按「Save 儲存並更新網站」');
+      } catch (e) {
+        showToast('⚠️ 圖片處理失敗，請選擇其他圖片重試');
+      }
+      event.target.value = '';
+    }
+
+    function moveDraftGalleryPhoto(galleryKey, index, delta) {
+      const list = draftAdminState[galleryKey];
+      if (!Array.isArray(list)) return;
+      const target = index + delta;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[index];
+      list[index] = list[target];
+      list[target] = temp;
+      renderAdminTabContent();
+    }
+
+    function deleteDraftGalleryPhoto(galleryKey, index) {
+      if (!Array.isArray(draftAdminState[galleryKey])) return;
+      draftAdminState[galleryKey].splice(index, 1);
+      renderAdminTabContent();
+    }
+
+    async function handleDraftAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !draftAdminState) return;
+      try {
+        const compressed = await compressImageFile(file, 560, 0.78);
+        draftAdminState.avatarData = compressed;
+        renderAdminTabContent();
+        showToast('📸 頭像已載入，按 Save 即可更新！');
+      } catch (e) {
+        showToast('⚠️ 頭像載入失敗');
+      }
+      event.target.value = '';
+    }
+
+    function clearDraftAvatar() {
+      if (!draftAdminState) return;
+      draftAdminState.avatarData = '';
+      renderAdminTabContent();
+    }
+
+    function addDraftService() {
+      syncDraftFromCurrentTabInputs();
+      draftAdminState.services.push({
+        id: 'srv_' + Date.now(),
+        category: '手部美甲',
+        name: '新服務項目',
+        desc: '',
+        price: 280,
+        priceLabel: '$280',
+        returnCustomerFree: false
+      });
+      renderAdminTabContent();
+    }
+
+    function moveDraftService(index, delta) {
+      syncDraftFromCurrentTabInputs();
+      const target = index + delta;
+      if (target < 0 || target >= draftAdminState.services.length) return;
+      const temp = draftAdminState.services[index];
+      draftAdminState.services[index] = draftAdminState.services[target];
+      draftAdminState.services[target] = temp;
+      renderAdminTabContent();
+    }
+
+    function deleteDraftService(index) {
+      syncDraftFromCurrentTabInputs();
+      draftAdminState.services.splice(index, 1);
+      renderAdminTabContent();
+    }
+
+    function resetDraftToDefaults() {
+      const keepOrders = Array.isArray(draftAdminState?.orders) ? draftAdminState.orders : [];
+      draftAdminState = getDefaultState();
+      draftAdminState.orders = keepOrders;
+      renderAdminTabContent();
+      showToast('已載入初始預設值（保留現有訂單），按 Save 套用');
+    }
+
+    function saveAdminChanges() {
+      if (!draftAdminState) return;
+      syncDraftFromCurrentTabInputs();
+      draftAdminState.schemaVersion = CURRENT_SCHEMA_VERSION;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(draftAdminState));
+        appState = JSON.parse(JSON.stringify(draftAdminState));
+        selectedServiceIds = selectedServiceIds.filter(id => appState.services.some(s => s.id === id));
+        renderStorefront();
+        showToast('✅ 已儲存並立即更新網站！');
+      } catch (err) {
+        showToast('⚠️ 儲存空間不足，請刪除部分圖片後再按 Save');
+      }
+    }
+
+    /* ==================== 安全啟動初始化 ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderStorefront();
+        initDateInput();
+        updatePolicyAgreeState();
+      } catch (err) {
+        appState = getDefaultState();
+        renderStorefront();
+      }
+    });
+  </script>
+</body>
+</html>
